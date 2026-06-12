@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: concesionario_arf
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: concesionario_arf
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  app:
+    image: gescon_arf
+    container_name: api_concesionario
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - "8082:8081"
+
+volumes:
+  mysql_data:
